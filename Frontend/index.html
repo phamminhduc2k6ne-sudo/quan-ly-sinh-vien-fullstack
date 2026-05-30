@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hệ Thống Quản Lý</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="circle circle-1"></div>
+    <div class="circle circle-2"></div>
+
+    <div class="glass-container">
+        <nav class="sidebar">
+            <h2>Hệ Thống</h2>
+            <ul>
+                <li class="active" onclick="switchTab('dashboard', this)">Tổng quan</li>
+                <li onclick="switchTab('sinhvien', this)">QL Sinh Viên</li>
+                <li onclick="switchTab('monhoc', this)">QL Môn Học</li>
+                <li onclick="switchTab('diem', this)">QL Điểm</li> </ul>
+        </nav>
+
+        <main class="content">
+            
+            <section id="dashboard" class="tab-content active-tab">
+                <h1>Tổng quan hệ thống</h1>
+                <div class="cards">
+                    <div class="glass-card">
+                        <h3>Tổng Sinh Viên</h3>
+                        <p id="total-sv">0</p>
+                    </div>
+                    <div class="glass-card">
+                        <h3>Tổng Môn Học</h3>
+                        <p id="total-mh">0</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="sinhvien" class="tab-content">
+                <h1>Quản lý Sinh Viên</h1>
+                <div class="toolbar">
+                    <button class="glass-btn" onclick="openModal()">+ Thêm Sinh Viên</button>
+                    <input type="text" id="search-sv" class="glass-input search-input" placeholder="Tìm kiếm tên, mã SV..." onkeyup="handleSearchSV()">
+                </div>
+                <div class="table-container">
+                    <table class="glass-table">
+                        <thead>
+                            <tr><th>ID</th><th>Mã SV</th><th>Họ Tên</th><th>Ngày Sinh</th><th>Lớp</th><th>Hành động</th></tr>
+                        </thead>
+                        <tbody id="tbody-sinhvien"></tbody>
+                    </table>
+                </div>
+                <div id="pagination-sv" class="pagination"></div>
+            </section>
+
+            <section id="monhoc" class="tab-content">
+                <h1>Quản lý Môn Học</h1>
+                <div class="toolbar">
+                    <button class="glass-btn" onclick="openModalMonHoc()">+ Thêm Môn Học</button>
+                    <input type="text" id="search-mh" class="glass-input search-input" placeholder="Tìm kiếm tên, mã môn..." onkeyup="handleSearchMH()">
+                </div>
+                <div class="table-container">
+                    <table class="glass-table">
+                        <thead>
+                            <tr><th>ID</th><th>Mã Môn</th><th>Tên Môn</th><th>Số Tín Chỉ</th><th>Hành động</th></tr>
+                        </thead>
+                        <tbody id="tbody-monhoc"></tbody>
+                    </table>
+                </div>
+                <div id="pagination-mh" class="pagination"></div>
+            </section>
+
+            <section id="diem" class="tab-content">
+                <h1>Quản lý Điểm</h1>
+                <div class="toolbar">
+                    <button class="glass-btn" onclick="openModalDiem()">+ Nhập Điểm Mới</button>
+                    <input type="text" id="search-diem" class="glass-input search-input" placeholder="Tìm tên SV hoặc môn học..." onkeyup="handleSearchDiem()">
+                </div>
+                <div class="table-container">
+                    <table class="glass-table">
+                        <thead>
+                            <tr><th>ID</th><th>Mã SV</th><th>Tên Sinh Viên</th><th>Tên Môn Học</th><th>Điểm Số</th><th>Hành động</th></tr>
+                        </thead>
+                        <tbody id="tbody-diem"></tbody>
+                    </table>
+                </div>
+                <div id="pagination-diem" class="pagination"></div>
+            </section>
+
+        </main>
+    </div>
+
+    <div id="modal-sinhvien" class="modal">
+        <div class="modal-content glass-container">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h2 id="modal-title">Thêm Sinh Viên</h2>
+            <input type="hidden" id="sv-id">
+            <input type="text" id="sv-ma" placeholder="Mã SV" class="glass-input">
+            <input type="text" id="sv-ten" placeholder="Họ Tên" class="glass-input">
+            <input type="date" id="sv-ngay" class="glass-input">
+            <input type="text" id="sv-lop" placeholder="Lớp" class="glass-input">
+            <button class="glass-btn" onclick="saveSinhVien()">Lưu Thông Tin</button>
+        </div>
+    </div>
+
+    <div id="modal-monhoc" class="modal">
+        <div class="modal-content glass-container">
+            <span class="close-btn" onclick="closeModalMonHoc()">&times;</span>
+            <h2 id="modal-title-mh">Thêm Môn Học</h2>
+            <input type="hidden" id="mh-id">
+            <input type="text" id="mh-ma" placeholder="Mã Môn Học" class="glass-input">
+            <input type="text" id="mh-ten" placeholder="Tên Môn Học" class="glass-input">
+            <input type="number" id="mh-tinchi" placeholder="Số Tín Chỉ" class="glass-input">
+            <button class="glass-btn" onclick="saveMonHoc()">Lưu Môn Học</button>
+        </div>
+    </div>
+
+    <div id="modal-diem" class="modal">
+        <div class="modal-content glass-container">
+            <span class="close-btn" onclick="closeModalDiem()">&times;</span>
+            <h2 id="modal-title-diem">Nhập Điểm</h2>
+            <input type="hidden" id="diem-id">
+            
+            <input type="text" id="search-modal-sv" class="glass-input" style="border-color: #00b09b;" placeholder="🔍 Gõ tên hoặc mã SV để tìm nhanh..." onkeyup="filterModalSV()">
+            <select id="diem-sv" class="glass-input">
+                <option value="">-- Chọn Sinh Viên --</option>
+            </select>
+            
+            <input type="text" id="search-modal-mh" class="glass-input" style="border-color: #00b09b;" placeholder="🔍 Gõ tên môn học để tìm nhanh..." onkeyup="filterModalMH()">
+            <select id="diem-mh" class="glass-input">
+                <option value="">-- Chọn Môn Học --</option>
+            </select>
+            
+            <input type="number" id="diem-so" placeholder="Điểm (0-10)" step="0.1" min="0" max="10" class="glass-input">
+            <button class="glass-btn" onclick="saveDiem()">Lưu Điểm</button>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="app.js"></script>
+</body>
+</html>

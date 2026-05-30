@@ -1,0 +1,6 @@
+@quản_lý_sinh_viên_HostAddress = http://localhost:5233
+
+GET {{quản_lý_sinh_viên_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
